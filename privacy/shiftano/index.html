@@ -22,11 +22,11 @@
     </div>
   </header>
   <main class="wrap content">
-    <p class="meta">Stand: 29. Oktober 2026</p>
+    <p class="meta">Stand: 21. Dezember 2026</p>
     <h1>Datenschutzerklärung für Shiftano</h1>
 
     <div class="notice">
-      <strong>Kurz & Transparent:</strong> Shiftano speichert Dienstpläne, Notizen, Arbeitszeiten, Lohn- und Tarifeinstellungen lokal auf deinem Gerät. Shiftano benötigt kein Konto und AppsMakerDeluxe betreibt dafür keinen eigenen Server. Android-Systembackups und manuelle Exporte sind in Abschnitt 5 beschrieben. Die kostenlose Google-Play-Version zeigt Werbung über Google AdMob; die SDK-Datenverarbeitung ist unten beschrieben.
+      <strong>Kurz &amp; Transparent:</strong> Shiftano speichert Dienstpläne, Notizen, Arbeitszeiten sowie Lohn- und Zuschlagseinstellungen lokal auf deinem Gerät. Shiftano benötigt kein eigenes Benutzerkonto und AppsMakerDeluxe betreibt keinen eigenen Server für deine Dienstplandaten. Android-Systembackups und manuelle Exporte sind in Abschnitt 5 beschrieben. Die kostenlose Google-Play-Version zeigt Werbung über Google AdMob und bietet ab Version 1.0.21 in unterstützten Regionen optional das Einmalpaket „Lohn &amp; Stundenzettel“ über Google Play Billing an; die Datenverarbeitung der eingebundenen Google-SDKs ist unten beschrieben.
     </div>
 
     <h2>1. Verantwortlicher</h2>
@@ -35,45 +35,55 @@
     E-Mail: <a href="mailto:appsmakerdeluxe@gmail.com">appsmakerdeluxe@gmail.com</a></p>
 
     <h2>2. Grundsatz der Datenverarbeitung</h2>
-    <p>Shiftano folgt dem Grundsatz der Datenminimierung („Privacy by Design“). Die Schichtplanung funktioniert offline und benötigt kein Konto.</p>
+    <p>Shiftano folgt dem Grundsatz der Datenminimierung („Privacy by Design“). Die Schichtplanung, Arbeitszeitberechnung und der PDF-Stundenzettel funktionieren lokal auf dem Gerät und benötigen kein Benutzerkonto. Eine Netzwerkverbindung wird genutzt, wenn Google-Play-Katalog-/Kaufdaten abgerufen, Werbeinhalte bzw. Einwilligungsoptionen (UMP) geladen oder technische SDK-Dienste von Google ausgeführt werden.</p>
 
-    <h2>3. Gespeicherte Daten</h2>
+    <h2>3. Lokal gespeicherte Daten</h2>
     <ul>
       <li><strong>Dienstplandaten:</strong> Schichttypen, Arbeitszeiten, Notizen, Einsatzorte, Schichtmuster.</li>
       <li><strong>Zeiterfassungsdaten:</strong> Einstempel- und Ausstempelzeiten, Pausenzeiten, Ist-Arbeitsstunden.</li>
-      <li><strong>Profile & Arbeitsverträge:</strong> Profilnamen (z.B. Partner, Zweitjob), Sollarbeitszeiten, Urlaubsanspruch, Stundensätze und Zuschlagssätze.</li>
-      
+      <li><strong>Profile &amp; Zuschlagsregeln:</strong> Profilnamen, Sollarbeitszeiten, Urlaubsanspruch, Stundensätze, Monatsgrundgehalt und Zuschlagssätze (zur lokalen unverbindlichen Brutto-Schätzung).</li>
+      <li><strong>App-Einstellungen &amp; Freischaltungs-Cache:</strong> Anzeige- und Widget-Einstellungen sowie bei Nutzung des optionalen Einmalkaufs der letzte geprüfte Freischaltungsstatus samt zugehörigem Google-Play-Kauf-Token und Prüfzeitpunkt im lokalen App-Datenspeicher (DataStore), damit freigeschaltete Funktionen und Werbefreiheit auch beim Offline-Start ohne Verzögerung bereitstehen.</li>
     </ul>
-    <p>Shiftano speichert diese Daten in der lokalen SQLite/Room-Datenbank deines Android-Geräts. Für Systembackups und Exporte gilt Abschnitt 5.</p>
+    <p>Shiftano speichert deine Schicht- und Profildaten in der lokalen SQLite/Room-Datenbank und App-Einstellungen im lokalen App-Speicher deines Android-Geräts. Für Systembackups und Exporte gilt Abschnitt 5.</p>
 
-    <h2>4. Berechtigungen (Permissions)</h2>
-    <p>Unsere Apps fordern Berechtigungen ausschließlich nach dem Prinzip der Notwendigkeit (Just-in-Time) an:</p>
+    <h2>4. Berechtigungen &amp; On-Device-Texterkennung (ML Kit)</h2>
+    <p>Shiftano nutzt Berechtigungen und Systemdialoge zweckgebunden:</p>
     <ul>
-      <li><strong>Benachrichtigungen (POST_NOTIFICATIONS):</strong> Nur erforderlich, wenn du Schichterinnerungen oder Alarme aktivierst.</li>
-      <li><strong>Kamera / Bildauswahl:</strong> Nur bei Nutzung des Dienstplan-Scanners zum Fotografieren oder Auswählen eines Dienstplans. Die Texterkennung (OCR via Google ML Kit) erfolgt zu 100% lokal auf dem Gerät. Es werden keine Bilddaten an Server übertragen.</li>
-      <li><strong>Exakt-Alarme (SCHEDULE_EXACT_ALARM):</strong> Erforderlich, um Schichterinnerungen pünktlich vor Dienstbeginn auszulösen.</li>
+      <li><strong>Internet, Netzwerkstatus &amp; Werbe-ID (INTERNET, ACCESS_NETWORK_STATE, AD_ID / AdServices):</strong> Für Google Play Billing (optionaler Einmalkauf und Kaufwiederherstellung), Google AdMob / UMP in der werbefinanzierten Gratis-Nutzung sowie technische SDK-Kommunikation.</li>
+      <li><strong>Google Play Abrechnung (com.android.vending.BILLING):</strong> Für Preisabfrage, Kaufabwicklung, Kaufbestätigung und Wiederherstellung des optionalen Einmalpakets über den Google Play Store.</li>
+      <li><strong>Kamera / Bildauswahl &amp; Dienstplan-Scanner (Google ML Kit):</strong> Das Fotografieren oder Auswählen eines Dienstplans erfolgt über die Android-Systemauswahl. Die Texterkennung (OCR via gebündeltem Google ML Kit Text Recognition SDK) läuft lokal auf deinem Gerät; deine Fotos und erkannten Dienstplantexte werden nicht an Server übertragen. Laut <a href="https://developers.google.com/ml-kit/android-data-disclosure">Googles ML-Kit-Datenoffenlegung</a> kann das ML-Kit-SDK jedoch technische Diagnose- und Nutzungsmetriken (z.&nbsp;B. API-Aufrufe, Fehlercodes, Laufzeiten, Geräte-/Betriebssystemangaben und installationsbezogene Kennungen) zur Qualitätssicherung und Fehleranalyse an Google übermitteln.</li>
+      <li><strong>Benachrichtigungen, Vibration, Gerätestart &amp; Kalender:</strong> Für optionale lokale Funktionen wie Erinnerungen, Widgets und Kalenderabgleich, sofern auf dem Gerät genutzt.</li>
     </ul>
 
     <h2>5. Backups und Exporte</h2>
-    <p>Wenn du ein Backup oder einen Export erstellst, wählst du den Speicherort oder das Ziel zum Teilen in Android selbst aus. Je nach deiner Auswahl kann die Datei auch bei einem externen Anbieter gespeichert werden.</p>
-    <p>Unabhängig davon kann Android die Shiftano-Datenbank und App-Einstellungen in ein Systembackup aufnehmen oder auf ein anderes Gerät übertragen. Ob das geschieht, hängt von deinem Gerät und deinen Android-Sicherungseinstellungen ab. Bei einem Cloud-Backup verarbeitet der von Android verwendete Sicherungsdienst die Sicherung. AppsMakerDeluxe erhält diese Inhalte nicht auf einem eigenen Server.</p>
+    <p>Wenn du ein manuelles Backup (<code>.shiftano</code>), einen PDF-Stundenzettel oder einen ICS-Kalenderexport erstellst, wählst du den Speicherort über den Android-Dateidialog (Storage Access Framework) oder das Ziel zum Teilen selbst aus. Manuelle <code>.shiftano</code>-Backups enthalten deine Profile, Schichttypen, Schichten, Zeiterfassungen und Muster (keine Google-Play-Kauf-Tokens). Je nach deiner Auswahl kann die exportierte Datei auch bei einem externen Anbieter gespeichert werden.</p>
+    <p>Unabhängig davon kann Android die Shiftano-Datenbank (<code>shiftano.db</code>) und SharedPreferences-Dateien (einschließlich lokal gespeicherter SDK-/Einwilligungspräferenzen) in ein Android-Systembackup aufnehmen oder bei einem Gerätewechsel übertragen. Der lokale Freischaltungs-Cache im DataStore ist nicht Teil dieser Systembackup-Regel und wird auf einem neuen Gerät direkt über Google Play Billing abgeglichen. Ob ein Systembackup erstellt wird, hängt von deinem Gerät und deinen Android-Sicherungseinstellungen ab; bei einem Cloud-Backup verarbeitet der von Android verwendete Sicherungsdienst die Sicherung. AppsMakerDeluxe erhält diese Inhalte nicht auf einem eigenen Server.</p>
 
-    <h2>6. Keine Weitergabe an Dritte</h2>
-    <p>AppsMakerDeluxe betreibt keinen Server für Dienstpläne und Arbeitszeiten. Google AdMob kann die im Abschnitt zur Werbung beschriebenen Daten verarbeiten und mit Google teilen.</p>
+    <h2>6. Optionaler Einmalkauf &amp; Kaufwiederherstellung (Google Play Billing)</h2>
+    <p>Ab Google-Play-Version 1.0.21 kannst du in unterstützten Regionen optional das Einmalpaket „Lohn &amp; Stundenzettel“ (inkl. Werbefreiheit) freischalten. Kauf, Zahlungsabwicklung und Rechnungsstellung erfolgen ausschließlich über den Google Play Store durch Google. AppsMakerDeluxe erhält zu keinem Zeitpunkt Zahlungskarten-, Bank- oder Abrechnungsadressdaten.</p>
+    <p>Über die offizielle Google Play Billing Library fragt Shiftano das lokalisierte Produktangebot sowie für dein im Google Play Store aktives Konto den Kaufstatus für dieses Paket (Produktkennung, Kaufstatus, Bestätigungsstatus und Kauf-Token) ab, bestätigt abgeschlossene Käufe gegenüber Google Play (Acknowledgement) und ermöglicht die Funktion „Kauf wiederherstellen“. Den bestätigten Besitzstatus samt Kauf-Token speichert die App lokal im Gerätespeicher; ergibt ein späterer Online-Abgleich mit Google Play eine Rückerstattung oder einen Widerruf, wird dieser lokale Freischaltungs-Cache wieder entfernt.</p>
 
-    <h2>7. Deine Rechte & Datenlöschung</h2>
-    <p>Du kannst einzelne Einträge löschen oder die lokal gespeicherten App-Daten entfernen. Bereits exportierte Dateien oder bestehende Android-Systembackups werden dadurch nicht automatisch gelöscht. Diese verwaltest du am gewählten Speicherort oder in deinen Android-Sicherungseinstellungen.</p>
+    <h2>7. Keine eigenen Server &amp; Drittanbieter-SDKs</h2>
+    <p>AppsMakerDeluxe betreibt keinen eigenen Server für Dienstpläne, Arbeitszeiten oder Lohnberechnungen. Eingebundene Google-Dienste (Google AdMob, Google UMP, Google Play Billing und Google ML Kit) können im Rahmen ihrer jeweiligen Funktion technische, kaufbezogene oder werbebezogene Daten verschlüsselt an Google übermitteln.</p>
 
-    <h2>8. Kontakt</h2>
+    <h2>8. Deine Rechte &amp; Datenlöschung</h2>
+    <p>Du kannst einzelne Einträge in der App löschen, alle Daten zurücksetzen oder die lokal gespeicherten App-Daten in den Android-Einstellungen entfernen bzw. die App deinstallieren. Bereits exportierte Dateien, bestehende Android-Systembackups sowie bei Google gespeicherte Kauf- oder Werbedaten werden dadurch nicht automatisch gelöscht; Exporte und Systembackups verwaltest du am jeweiligen Speicherort bzw. in deinen Android-Einstellungen, Käufe in deinem Google-Play-Konto.</p>
+
+    <h2>9. Kontakt</h2>
     <p>Bei Fragen zum Datenschutz wende dich bitte an: <a href="mailto:appsmakerdeluxe@gmail.com">appsmakerdeluxe@gmail.com</a></p>
 
-
-<section id="admob-data-disclosure"><h2>Werbung, Daten und Einwilligung (Google AdMob)</h2><p>Stand: 4. Dezember 2026. Die kostenlose Google-Play-Version von Shiftano zeigt Werbung über Google AdMob. Das Google Mobile Ads SDK kann Daten wie den ungefähren Standort aus der IP-Adresse, App-Interaktionen, Diagnosedaten (einschließlich Leistungs- und Absturzdaten) sowie Geräte- und Konto-IDs erheben und mit Google teilen. Diese Daten werden für Werbung, Analyse und Betrugsprävention verwendet. Google gibt an, dass die Übertragung verschlüsselt erfolgt. Googles User Messaging Platform (UMP) verwaltet die anwendbaren Einwilligungsoptionen. Weitere Informationen: <a href="https://policies.google.com/privacy">Googles Datenschutzerklärung</a> und <a href="https://appsmakerdeluxe.github.io/shiftano-terms/">Nutzungsbedingungen</a>.</p></section>
-</main>
+    <section id="admob-data-disclosure">
+      <h2>Werbung, Werbefreiheit und Einwilligung (Google AdMob &amp; UMP)</h2>
+      <p>Stand: 21. Dezember 2026. Die kostenlose Google-Play-Version von Shiftano zeigt Werbung über Google AdMob. Das Google Mobile Ads SDK wird erst nach Prüfung über Googles User Messaging Platform (UMP) initialisiert und kann Daten wie den ungefähren Standort aus der IP-Adresse, App-Interaktionen, Diagnosedaten (einschließlich Leistungs- und Absturzdaten) sowie Geräte- und Werbe-/Konto-IDs erheben und mit Google teilen. Diese Daten können für Werbung, Analyse und Betrugsprävention verwendet werden. Laut Google erfolgt die Übertragung verschlüsselt. Über den separaten Menüpunkt „Werbe-Datenschutz“ in Shiftano kannst du verfügbare Google-Datenschutzoptionen jederzeit erneut aufrufen; welche Auswahl erscheint, hängt von Googles Konfiguration und deinem Standort ab.</p>
+      <p><strong>Verhalten bei freigeschaltetem Paket „Lohn &amp; Stundenzettel“:</strong> Sobald ein aktiver Kauf oder eine erfolgreiche Wiederherstellung erkannt ist, blendet Shiftano aktive Werbeplätze sofort aus, sendet keine neuen Werbeanfragen mehr und überspringt beim App-Start sowohl die Initialisierung des Google Mobile Ads SDKs als auch automatische UMP-Einwilligungsabfragen. Bereits zuvor durch Google verarbeitete Daten oder bestehende UMP-Einstellungen auf dem Gerät werden dadurch nicht rückwirkend verändert; der Menüpunkt „Werbe-Datenschutz“ bleibt weiterhin separat erreichbar (ein manueller Aufruf kontaktiert Google UMP zur Anzeige deiner Auswahl, ohne Werbung zu aktivieren). Weitere Informationen: <a href="https://policies.google.com/privacy">Googles Datenschutzerklärung</a> und <a href="https://appsmakerdeluxe.github.io/shiftano-terms/">Nutzungsbedingungen</a>.</p>
+      <h3>Quellen zum Feiertagskalender</h3>
+      <p>Shiftano ist unabhängig und vertritt keine Behörde. Die Feiertagsdaten dienen der Orientierung und können je nach Bundesland, Kanton oder Gemeinde abweichen. Prüfe wichtige Termine bei der zuständigen offiziellen Stelle: <a href="https://www.bundesbank.de/de/aufgaben/unbarer-zahlungsverkehr/target/feiertagskalender-2027-749314">Deutsche Bundesbank</a> · <a href="https://www.ris.bka.gv.at/GeltendeFassung.wxe?Abfrage=Bundesnormen&amp;Gesetzesnummer=10008168">Österreichisches Rechtsinformationssystem (RIS)</a> · <a href="https://www.ch.ch/de/arbeit/arbeitszeit/ferien--feiertage-und-arbeitsabwesenheiten/">Schweizer Bundesportal ch.ch</a>.</p>
+    </section>
+  </main>
   <footer class="site-footer">
     <div class="wrap">
       <span>© 2026 AppsMakerDeluxe Studios</span>
-      <a href="../../contact/">Kontakt & Impressum</a>
+      <a href="../../contact/">Kontakt &amp; Impressum</a>
     </div>
   </footer>
 </body>
